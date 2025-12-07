@@ -1,0 +1,193 @@
+/* ---------------- RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e6e6e6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ---------------- CONTACT SECTION ---------------- */
+#contact-info {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+/* ---------------- BACKGROUND PARTICLES ---------------- */
+#contact-info::before,
+#contact-info::after,
+#contact-info .particles-layer,
+#contact-info .streaks-layer {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#contact-info::before {
+    background:
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 10px 20px,
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 50px 80px,
+        radial-gradient(circle, #00ff55 1.5px, transparent 0) 100px 150px;
+    background-size: 600px 400px;
+    animation: particlesLayer1 35s linear infinite;
+    opacity: 0.08;
+}
+
+#contact-info::after {
+    background:
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 20px 50px,
+        radial-gradient(circle, #00ff55 1.2px, transparent 0) 60px 100px,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 120px 200px;
+    background-size: 800px 500px;
+    animation: particlesLayer2 50s linear infinite;
+    opacity: 0.07;
+}
+
+#contact-info .streaks-layer {
+    background:
+        linear-gradient(45deg, #00f0ff 0%, transparent 80%) 0 0,
+        linear-gradient(60deg, #ff00ff 0%, transparent 80%) 300px 100px,
+        linear-gradient(75deg, #ffaa00 0%, transparent 80%) 600px 150px;
+    background-size: 1000px 400px;
+    animation: streaksMove 6s linear infinite;
+    opacity: 0.15;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes particlesLayer1 {
+    0% { background-position: 0 0, 50px 80px, 100px 150px; }
+    100% { background-position: 800px 400px, 150px 180px, 250px 300px; }
+}
+
+@keyframes particlesLayer2 {
+    0% { background-position: 0 0, 60px 100px, 120px 200px; }
+    100% { background-position: 900px 500px, 160px 200px, 250px 400px; }
+}
+
+@keyframes streaksMove {
+    0% { background-position: 0 0, 300px 100px, 600px 150px; }
+    100% { background-position: 1200px 600px, 1600px 400px, 2000px 500px; }
+}
+
+/* ---------------- HEADER ---------------- */
+#contact-info h1 {
+    font-size: 3rem;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff;
+    margin-bottom: 50px;
+    animation: glowText 2s infinite alternate;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------- CONTACT CARDS ---------------- */
+.contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 900px;
+    z-index: 1;
+    position: relative;
+}
+
+.text-content {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #00f0ff;
+    border-radius: 15px;
+    padding: 20px 25px;
+    margin: 10px;
+    min-width: 220px;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.text-content:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #00f0ff, 0 0 70px #ff00ff;
+}
+
+.text-content h3 {
+    color: #ff00ff;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #00f0ff;
+}
+
+.text-content h4 {
+    color: #c5c5c5;
+    font-size: 1.1rem;
+}
+
+.text-content a {
+    color: #00f0ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px #00f0ff, 0 0 10px #ff00ff;
+}
+
+.text-content a:hover {
+    text-shadow: 0 0 15px #00f0ff, 0 0 25px #ff00ff;
+}
+
+/* ---------------- MINI SPARKS AROUND EACH CARD ---------------- */
+.sparks {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 20% 30%,
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 50% 50%,
+        radial-gradient(circle, #00ff55 1px, transparent 0) 80% 70%,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 30% 80%;
+    background-size: 200% 200%;
+    animation: sparksMove 6s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes sparksMove {
+    0% { background-position: 0% 0%, 50% 50%, 80% 70%, 30% 80%; }
+    25% { background-position: 10% 20%, 60% 40%, 70% 60%, 40% 70%; }
+    50% { background-position: 20% 10%, 50% 50%, 60% 80%, 50% 60%; }
+    75% { background-position: 15% 25%, 40% 60%, 70% 50%, 60% 80%; }
+    100% { background-position: 0% 0%, 50% 50%, 80% 70%, 30% 80%; }
+}
+
+/* ---------------- GLOW ANIMATION ---------------- */
+@keyframes glowText {
+    from { text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff; }
+    to { text-shadow: 0 0 25px #00f0ff, 0 0 40px #ff00ff; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 900px){
+    .contact {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .text-content {
+        width: 80%;
+    }
+}

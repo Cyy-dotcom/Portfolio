@@ -1,0 +1,198 @@
+/* ---------------- RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e6e6e6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ---------------- SKILLS SECTION ---------------- */
+#Skills {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+#Skills h2 {
+    font-size: 3rem;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff;
+    margin-bottom: 50px;
+    animation: glowText 2s infinite alternate;
+    z-index: 1;
+    position: relative;
+}
+
+/* ---------------- SKILLS CARDS ---------------- */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1000px;
+    z-index: 1;
+    position: relative;
+}
+
+.skills-item {
+    position: relative;
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    padding: 25px 35px;
+    margin: 15px;
+    min-width: 220px;
+    text-align: center;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.skills-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px #00f0ff, 0 0 80px #ff00ff, 0 0 120px #00ff55;
+}
+
+.skills-item p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #c5c5c5;
+    text-shadow: 0 0 5px #00f0ff, 0 0 10px #ff00ff;
+    margin-bottom: 15px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skill-level {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #00f0ff, #ff00ff, #00ff55);
+    border-radius: 8px;
+    animation: fillSkill 2s forwards;
+    box-shadow: 0 0 8px #00f0ff, 0 0 20px #ff00ff, 0 0 30px #00ff55;
+}
+
+@keyframes fillSkill {
+    from { width: 0; }
+    to { width: var(--level); }
+}
+
+/* ---------------- MINI SPARKS AROUND EACH CARD ---------------- */
+.sparks {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 20% 30%,
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 50% 50%,
+        radial-gradient(circle, #00ff55 1px, transparent 0) 80% 70%,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 30% 80%;
+    background-size: 200% 200%;
+    animation: sparksMove 6s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes sparksMove {
+    0% { background-position: 0% 0%, 50% 50%, 80% 70%, 30% 80%; }
+    25% { background-position: 10% 20%, 60% 40%, 70% 60%, 40% 70%; }
+    50% { background-position: 20% 10%, 50% 50%, 60% 80%, 50% 60%; }
+    75% { background-position: 15% 25%, 40% 60%, 70% 50%, 60% 80%; }
+    100% { background-position: 0% 0%, 50% 50%, 80% 70%, 30% 80%; }
+}
+
+/* ---------------- BACKGROUND PARTICLES ---------------- */
+#Skills::before,
+#Skills::after,
+#Skills .particles-layer,
+#Skills .streaks-layer {
+    content: '';
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+}
+
+#Skills::before {
+    background:
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 10px 20px,
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 50px 80px,
+        radial-gradient(circle, #00ff55 1.5px, transparent 0) 100px 150px;
+    background-size: 600px 400px;
+    animation: particlesLayer1 35s linear infinite;
+    opacity: 0.08;
+}
+
+#Skills::after {
+    background:
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 20px 50px,
+        radial-gradient(circle, #00ff55 1.2px, transparent 0) 60px 100px,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 120px 200px;
+    background-size: 800px 500px;
+    animation: particlesLayer2 50s linear infinite;
+    opacity: 0.07;
+}
+
+#Skills .streaks-layer {
+    background:
+        linear-gradient(45deg, #00f0ff 0%, transparent 80%) 0 0,
+        linear-gradient(60deg, #ff00ff 0%, transparent 80%) 300px 100px,
+        linear-gradient(75deg, #ffaa00 0%, transparent 80%) 600px 150px;
+    background-size: 1000px 400px;
+    animation: streaksMove 6s linear infinite;
+    opacity: 0.15;
+}
+
+/* ---------------- PARTICLE ANIMATIONS ---------------- */
+@keyframes particlesLayer1 {
+    0% { background-position: 0 0, 50px 80px, 100px 150px; }
+    100% { background-position: 800px 400px, 150px 180px, 250px 300px; }
+}
+
+@keyframes particlesLayer2 {
+    0% { background-position: 0 0, 60px 100px, 120px 200px; }
+    100% { background-position: 900px 500px, 160px 200px, 250px 400px; }
+}
+
+@keyframes streaksMove {
+    0% { background-position: 0 0, 300px 100px, 600px 150px; }
+    100% { background-position: 1200px 600px, 1600px 400px, 2000px 500px; }
+}
+
+/* ---------------- TEXT GLOW ---------------- */
+@keyframes glowText {
+    from { text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff; }
+    to { text-shadow: 0 0 25px #00f0ff, 0 0 40px #ff00ff; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 900px){
+    .skills-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .skills-item {
+        width: 80%;
+    }
+}

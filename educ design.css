@@ -1,0 +1,112 @@
+/* ---------- BODY & RESET ---------- */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#0a0a0a; color:#e6e6e6; overflow-x:hidden; }
+
+/* ---------- TIMELINE CONTAINER ---------- */
+.education-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1000px;
+    z-index:1;
+}
+
+/* ---------- EDUCATION ITEMS ---------- */
+.education-item {
+    position: relative;
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    padding: 25px 35px;
+    margin: 60px 0;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px #00f0ff, 0 0 80px #ff00ff, 0 0 120px #00ff55;
+}
+
+/* ---------- TIMELINE CONNECTOR ---------- */
+.timeline-connector {
+    position: absolute;
+    left: 50%;
+    top: -50px;
+    width: 4px;
+    height: 50px;
+    background: linear-gradient(to bottom, #00f0ff, #ff00ff, #00ff55);
+    border-radius: 2px;
+    box-shadow: 0 0 8px #00f0ff, 0 0 15px #ff00ff, 0 0 20px #00ff55;
+    animation: neonPulse 2s infinite alternate;
+}
+
+.education-item:first-child .timeline-connector { display: none; }
+
+/* ---------- ENERGY STREAK ---------- */
+.energy-streak {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(45deg, #00f0ff, #ff00ff, #00ff55);
+    border-radius: 2px;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff;
+    animation: streakFlow 3s linear infinite;
+}
+
+/* ---------- ORBITING SPARKS ---------- */
+.orbiting-sparks {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle, #00f0ff 2px, transparent 0) 0 0,
+        radial-gradient(circle, #ff00ff 2px, transparent 0) 50px 20px,
+        radial-gradient(circle, #00ff55 1.5px, transparent 0) 30px 60px,
+        radial-gradient(circle, #ffaa00 1.5px, transparent 0) 70px 80px;
+    background-size: 100% 100%;
+    animation: orbitSparks 4s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes orbitSparks {
+    0% { transform: rotate(0deg) translateX(0) rotate(0deg); }
+    25% { transform: rotate(90deg) translateX(5px) rotate(-90deg); }
+    50% { transform: rotate(180deg) translateX(0) rotate(-180deg); }
+    75% { transform: rotate(270deg) translateX(-5px) rotate(-270deg); }
+    100% { transform: rotate(360deg) translateX(0) rotate(-360deg); }
+}
+
+/* ---------- TEXT ---------- */
+.education-item h3 { font-size:1.5rem; color:#00f0ff; margin-bottom:5px; text-shadow:0 0 5px #00f0ff,0 0 10px #ff00ff; }
+.education-item h4 { font-size:1.2rem; color:#c5c5c5; margin-bottom:10px; }
+.education-item p { font-size:1rem; color:#aaa; font-style:italic; }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes neonPulse {
+    0% { box-shadow:0 0 8px #00f0ff,0 0 15px #ff00ff,0 0 20px #00ff55; }
+    50% { box-shadow:0 0 20px #00f0ff,0 0 40px #ff00ff,0 0 50px #00ff55; }
+    100% { box-shadow:0 0 8px #00f0ff,0 0 15px #ff00ff,0 0 20px #00ff55; }
+}
+
+@keyframes streakFlow {
+    0% { transform: translate(-50%,0) rotate(45deg) translateX(0); opacity:0.5; }
+    50% { transform: translate(-50%,0) rotate(45deg) translateX(10px); opacity:1; }
+    100% { transform: translate(-50%,0) rotate(45deg) translateX(0); opacity:0.5; }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:600px){
+    .education-item { width:80%; margin:30px 0; }
+    .timeline-connector, .energy-streak, .orbiting-sparks { top:-30px; height:30px; }
+}

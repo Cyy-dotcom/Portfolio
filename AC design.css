@@ -1,0 +1,223 @@
+/* ---------------- RESET ---------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e6e6e6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ---------------- ACHIEVEMENTS SECTION ---------------- */
+#Achievements {
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ---------------- BACKGROUND PARTICLE LAYERS ---------------- */
+#Achievements::before,
+#Achievements::after,
+#Achievements .particles-layer,
+#Achievements .streaks-layer {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------------- LAYER 1: Slow Particles ---------------- */
+#Achievements::before {
+    background:
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 10px 20px,
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 50px 80px,
+        radial-gradient(circle, #00ff55 1.5px, transparent 0) 100px 150px,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 200px 40px,
+        radial-gradient(circle, #ff0055 1px, transparent 0) 300px 120px;
+    background-size: 600px 400px;
+    animation: particlesLayer1 35s linear infinite;
+    opacity: 0.08;
+}
+
+/* ---------------- LAYER 2: Medium Particles ---------------- */
+#Achievements::after {
+    background:
+        radial-gradient(circle, #ff00ff 1px, transparent 0) 20px 50px,
+        radial-gradient(circle, #00ff55 1.2px, transparent 0) 60px 100px,
+        radial-gradient(circle, #ffaa00 1px, transparent 0) 120px 200px,
+        radial-gradient(circle, #00f0ff 1px, transparent 0) 220px 50px,
+        radial-gradient(circle, #ff0055 1px, transparent 0) 350px 140px;
+    background-size: 800px 500px;
+    animation: particlesLayer2 50s linear infinite;
+    opacity: 0.07;
+}
+
+/* ---------------- LAYER 3: Bright Sparks ---------------- */
+#Achievements .particles-layer {
+    background:
+        radial-gradient(circle, #ffffff 2px, transparent 0) 100px 150px,
+        radial-gradient(circle, #ff00ff 2px, transparent 0) 200px 50px,
+        radial-gradient(circle, #00f0ff 1.5px, transparent 0) 350px 250px,
+        radial-gradient(circle, #ffaa00 1.5px, transparent 0) 400px 100px,
+        radial-gradient(circle, #00ff55 1px, transparent 0) 500px 300px;
+    background-size: 900px 600px;
+    animation: particlesLayer3 25s linear infinite;
+    opacity: 0.1;
+}
+
+/* ---------------- LAYER 4: Neon Streaks / Shooting Sparks ---------------- */
+#Achievements .streaks-layer {
+    background:
+        linear-gradient(45deg, #00f0ff 0%, transparent 80%) 0 0,
+        linear-gradient(30deg, #ff00ff 0%, transparent 80%) 100px 200px,
+        linear-gradient(60deg, #ffaa00 0%, transparent 80%) 300px 100px,
+        linear-gradient(75deg, #00ff55 0%, transparent 80%) 400px 250px,
+        linear-gradient(15deg, #ff0055 0%, transparent 80%) 600px 150px;
+    background-size: 800px 400px;
+    animation: streaksMove 6s linear infinite;
+    opacity: 0.15;
+}
+
+/* ---------------- PARTICLE ANIMATIONS ---------------- */
+@keyframes particlesLayer1 {
+    0% { background-position: 0 0, 50px 80px, 100px 150px, 200px 40px, 300px 120px; }
+    100% { background-position: 800px 400px, 150px 180px, 250px 300px, 450px 80px, 600px 250px; }
+}
+
+@keyframes particlesLayer2 {
+    0% { background-position: 0 0, 60px 100px, 120px 200px, 220px 50px, 350px 140px; }
+    100% { background-position: 900px 500px, 160px 200px, 250px 400px, 420px 150px, 700px 320px; }
+}
+
+@keyframes particlesLayer3 {
+    0% { background-position: 100px 150px, 200px 50px, 350px 250px, 400px 100px, 500px 300px; }
+    100% { background-position: 700px 450px, 300px 150px, 500px 400px, 600px 200px, 900px 500px; }
+}
+
+/* ---------------- NEON STREAKS MOVEMENT ---------------- */
+@keyframes streaksMove {
+    0% { background-position: 0 0, 100px 200px, 300px 100px, 400px 250px, 600px 150px; }
+    100% { background-position: 1200px 600px, 1300px 800px, 1600px 400px, 1700px 600px, 2000px 500px; }
+}
+
+/* ---------------- SECTION TITLE ---------------- */
+#Achievements h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 50px;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 30px #00ff55;
+    animation: glowText 2s infinite alternate;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------- ACHIEVEMENT CARDS ---------------- */
+.achievement-card {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid #00f0ff;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 900px;
+    box-shadow: 0 0 30px #00f0ff, 0 0 60px #ff00ff, 0 0 90px #00ff55;
+    animation: fadeIn 2s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.achievement-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 50px #00f0ff, 0 0 80px #ff00ff, 0 0 120px #00ff55;
+}
+
+.achievement-card h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #00f0ff;
+}
+
+.achievement-card ul {
+    list-style: disc inside;
+    font-size: 1.1rem;
+    color: #c5c5c5;
+}
+
+/* ---------------- ACHIEVEMENT IMAGES ---------------- */
+.achievement-images {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.achievement-images img {
+    width: 250px;
+    height: 150px;
+    object-fit: cover;
+    margin: 15px;
+    border-radius: 15px;
+    border: 2px solid #00f0ff;
+    box-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: float 4s ease-in-out infinite;
+}
+
+.achievement-images img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #00f0ff, 0 0 70px #ff00ff;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes glowText {
+    from { text-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff; }
+    to { text-shadow: 0 0 25px #00f0ff, 0 0 40px #ff00ff; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 900px){
+    .achievement-card {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    .achievement-card h3 {
+        font-size: 1.8rem;
+    }
+
+    .achievement-card ul {
+        font-size: 1rem;
+    }
+
+    .achievement-images img {
+        width: 200px;
+        height: 120px;
+    }
+}
